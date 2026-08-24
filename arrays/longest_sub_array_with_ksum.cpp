@@ -18,8 +18,8 @@ int func(vector<int>& nums, int k){
     return maxi;
 }
 int main(){
-    vector<int> nums = {10, 5, 2, 7, 1, 9};
-    int k =15;
+    vector<int> nums = {-3, 2, 1};
+    int k =5;
     int ans = func(nums,k);
     cout<<ans<<endl;
     
