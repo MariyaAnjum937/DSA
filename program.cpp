@@ -1,14 +1,36 @@
 #include <bits/stdc++.h>
 using namespace std;
 int main(){
-    // stock buy and sell
-    vector<int> nums = {7,1,5,3,6,4};
+    // next permutation
+    vector<int> nums = {3,2,1};
     int n = nums.size();
-    int bestBuy = nums[0], maxProfit = INT_MIN;
-    for(int i=1; i<n; i++){
-        bestBuy = min(bestBuy, nums[i]);
-        int profit = nums[i] - bestBuy;
-        maxProfit = max(maxProfit, profit);
+    int pivot = -1;
+    // Step 1 - Find where we can increase
+    for(int i=n-2; i>=0; i-- ){
+        if(nums[i]<nums[i+1]){
+            pivot = i;
+            break;
+        }
     }
-    cout<<maxProfit<<endl;
+    if(pivot == -1){
+        reverse(nums.begin(), nums.end());
+    }
+
+    else{
+        // Step 2 — Replace it with the smallest number bigger than it
+        for(int i = n-1; i>=0; i--){
+            if(nums[i]>nums[pivot]){
+                swap(nums[pivot], nums[i]);
+                break;
+            }
+            
+        }
+        //Step 3 — Make everything after it as small as possible
+        reverse(nums.begin()+pivot+1, nums.end());
+    }
+
+    for(int i=0; i<n; i++){
+        cout<<nums[i]<<" ";
+    }
+   
 }
