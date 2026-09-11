@@ -10,9 +10,9 @@ int longestSeq(vector<int>& nums){
     }
 
     for(int x : nums){
-        if(st.find(x-1) == st.end()){
+        if(st.find(x-1) == st.end()){ // x-1 not present in set
             int cnt = 1;
-            while(st.find(x+cnt) != st.end()){
+            while(st.find(x+cnt) != st.end()){ // x+1 present in set
                 cnt++;
             }
 
