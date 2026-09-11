@@ -1,6 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 int longestSeq(vector<int>& nums){
+    if(nums.empty()) return 0;
     int n = nums.size();
     int longest = 1;
     unordered_set<int> st;
