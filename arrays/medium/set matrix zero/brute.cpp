@@ -1,38 +1,34 @@
 #include <bits/stdc++.h>
 using namespace std;
-
+void markRow(vector<vector<int>>& nums, int row, int cols){
+    for(int j=0; j<cols; j++){
+        if(nums[row][j] != 0){
+            nums[row][j] = -1;
+        }
+    }
+}
+void markCol(vector<vector<int>>& nums, int col, int rows){
+    for(int j=0; j<rows; j++){
+        if(nums[j][col] != 0){
+            nums[j][col] = -1;
+        }
+    }
+}
 void setZero(vector<vector<int>>& nums) {
+    int rows = nums.size(); // no.of rows;
+    int cols = nums[0].size();
 
-    int n = nums.size();        // no. of rows
-    int m = nums[0].size();     // no. of columns
-
-    // Step 1: Mark rows and columns as -1
-    for(int i = 0; i < n; i++) {
-        for(int j = 0; j < m; j++) {
-
-            if(nums[i][j] == 0) {
-
-                // Set the whole ROW as -1
-                for(int k = 0; k < m; k++) {
-                    if(nums[i][k] != 0) {
-                        nums[i][k] = -1;
-                    }
-                }
-
-                // Set the whole COLUMN as -1
-                for(int k = 0; k < n; k++) {
-                    if(nums[k][j] != 0) {
-                        nums[k][j] = -1;
-                    }
-                }
+    for(int row = 0; row < rows; row++){
+        for(int col = 0; col < cols; col++){
+            if(nums[row][col] == 0){
+                markRow(nums, row, cols);
+                markCol(nums, col, rows);
             }
         }
     }
-
-    // Step 2: Convert -1 to 0
-    for(int i = 0; i < n; i++) {
-        for(int j = 0; j < m; j++) {
-            if(nums[i][j] == -1) {
+    for(int i=0; i<rows; i++){
+        for(int j=0; j<cols; j++){
+            if(nums[i][j] == -1){
                 nums[i][j] = 0;
             }
         }
