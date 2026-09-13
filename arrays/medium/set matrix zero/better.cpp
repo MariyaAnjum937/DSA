@@ -4,7 +4,7 @@ void setZero(vector<vector<int>>& nums){
     int rows = nums.size();
     int cols = nums[0].size();
 
-    vector<int> trackRows(rows,0);
+    vector<int> trackRows(rows,0); // space complexity = o(n) and o(m) cuz we are using extra space
     vector<int> trackCols(cols,0);
 
     for(int i=0; i<rows; i++){
@@ -23,7 +23,7 @@ void setZero(vector<vector<int>>& nums){
             }
         }
     }
-
+    // time complexity = o(2*n*m)
 }
 int main(){
     vector<vector<int>> matrix = {
