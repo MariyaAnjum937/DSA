@@ -5,7 +5,7 @@ void setZero(vector<vector<int>>& matrix){
     int cols = matrix[0].size();
     int col0 = 1;
     for(int i=0; i<rows; i++){
-        for(int j=0; j<cols; j++){
+        for(int j=1; j<cols; j++){
             if(matrix[i][j]==0){
                 // mark the ith row and jth column as zero
                 matrix[i][0] = 0;
