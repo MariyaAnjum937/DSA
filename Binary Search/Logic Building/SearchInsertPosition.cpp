@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
-int findLowerBound(vector<int>& nums, int x){
+int SearchInsertPosition(vector<int>& nums, int x){
     int n = nums.size();
     int low = 0, high = n-1;
     int ans = n;
@@ -19,6 +19,6 @@ int findLowerBound(vector<int>& nums, int x){
 int main(){
     vector<int> nums = {1,2,2,3};
     int x = 0;
-    int lowerBound = findLowerBound(nums, x);
-    cout<<lowerBound<<endl;
+    int position = SearchInsertPosition(nums, x);
+    cout<<position<<endl;
 }
