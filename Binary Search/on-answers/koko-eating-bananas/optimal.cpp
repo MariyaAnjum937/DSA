@@ -1,10 +1,10 @@
 #include <bits/stdc++.h>
 using namespace std;
-int caclHours(vector<int>& nums, int mid){
+int caclHours(vector<int>& nums, int bananas){
     int n = nums.size();
     int hours = 0;
     for(int i=0; i<n; i++){
-        hours += ceil((double)nums[i]/(double)mid);
+        hours += ceil((double)nums[i]/(double)bananas);
     }
     return hours;
 }
