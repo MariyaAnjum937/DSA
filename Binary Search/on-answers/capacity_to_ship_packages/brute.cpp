@@ -2,7 +2,7 @@
 using namespace std;
 int daysRequired(vector<int>& weights, int capacity){
     int n = weights.size();
-    int load = 0, days = 0;
+    int load = 0, days = 1;
     for(int i=0; i<n; i++){
         if(load + weights[i]>capacity){
             days = days + 1;
@@ -11,7 +11,7 @@ int daysRequired(vector<int>& weights, int capacity){
             load += weights[i];
         }
     }
-    days++;
+    
     return days;
 }
 int capacity_to_ship(vector<int>& weights, int days){
@@ -19,7 +19,7 @@ int capacity_to_ship(vector<int>& weights, int days){
     int n = weights.size();
 
     // finding the capacity range
-    int mini = *min_element(weights.begin(), weights.end());
+    int mini = *max_element(weights.begin(), weights.end());
     int maxi = accumulate(weights.begin(), weights.end(), 0);
 
     for(int i=mini; i<=maxi; i++){
