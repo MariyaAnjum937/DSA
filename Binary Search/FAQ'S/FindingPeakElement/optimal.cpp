@@ -16,15 +16,19 @@ int findPeakElement(vector<int>& nums){
         else if(nums[mid] > nums[mid - 1]){
             low = mid + 1;
         }
-        else {
+        else if(nums[mid] > nums[mid + 1]){
             high = mid - 1;
+        }
+        // in case of 2 peaks either go left or right doesnt matter 
+        else { 
+            low = mid + 1;
         }
     }
     return -1;
 
 }
 int main(){
-    vector<int> nums = {1,2,3,4,5};
+    vector<int> nums = {1,2,1,5,1};
     int ans = findPeakElement(nums);
     cout<<ans<<endl;
 }
