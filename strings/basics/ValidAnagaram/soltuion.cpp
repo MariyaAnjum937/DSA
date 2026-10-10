@@ -1,5 +1,9 @@
-class Solution {
-public:
+#include <bits/stdc++.h>
+using namespace std;
+
+
+
+
     bool isAnagram(string s, string t) {
         if(s.size() != t.size()) return false;
        
@@ -17,4 +21,5 @@ public:
 
         return true;
     }
-};
+
+
