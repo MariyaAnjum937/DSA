@@ -6,7 +6,7 @@ void printNums(vector<int> arr, int i){
         return;
     }
     cout<<arr[i]<<" ";
-    printNums(arr, ++i);
+    printNums(arr, i+1);
 }
 
 int main(){
