@@ -11,6 +11,7 @@ int binary_search(vector<int>& arr, int target){
         }
         else if(arr[mid] < target){
             start = mid + 1;
+            int c = 0;
         }
         else{
             end = mid - 1;
