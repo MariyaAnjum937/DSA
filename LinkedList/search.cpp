@@ -12,15 +12,13 @@ using namespace std;
 
 bool search(ListNode* head, int k){
 
-    if(head == nullptr) return false;
     ListNode* temp = head;
-    while(temp != nullptr && temp->data != k){
+
+    while(temp != nullptr){
+        if(temp->data == k) return true;
         temp = temp->next;
     }
-    if(temp == nullptr) return false;
-    if(temp->data == k) return true;
     return false;
-
 
 }
 
@@ -38,7 +36,7 @@ int main(){
     ListNode* node4 = new ListNode(4);
     node3->next = node4;
 
-    int target = 9;
+    int target = 1;
     if(search(head, target)) cout<<"true";
     else cout<<"false";
 
