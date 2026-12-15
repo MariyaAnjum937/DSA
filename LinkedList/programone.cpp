@@ -1,26 +1,29 @@
 #include <bits/stdc++.h>
 using namespace std;
-class Node{
+class ListNode{
     public:
         int data;
-        Node *next = NULL;
+        ListNode *next = NULL;
+
+        ListNode(int x, ListNode* add){
+            data = x;
+            next = add;
+        }
+        
 };
 int main(){
 
-    Node* first = new Node();
-    Node* second = new Node();
-    Node* third = new Node();
-    first->data = 1;
-    second->data = 2;
-    third->data = 3;
+    ListNode* fourth = new ListNode(4, nullptr);
+    ListNode* third = new ListNode(3, fourth);
+    ListNode* second = new ListNode(2, third);
+    ListNode* first = new ListNode(1, second);
 
+    ListNode* head = first;
+    
 
-    first->next = second;
-    second->next = third;
+    
 
-    cout<<first->data;
-    cout<<first->next->data;
-    cout<<second->next->data;
+    
 
 
 
