@@ -1,46 +1,36 @@
-#include <bits/stdc++.h>
-using namespace std;
-double binEx(int x, int n){
+    #include <bits/stdc++.h>
+    using namespace std;
+    
+    long long M = 1e9+7;
+    long long binEx(long long x, long long n){
 
-    long long nn = n;
+        if(n == 0) return 1;
 
-    double ans = 1;
-
-    if(nn < 0) nn = -n;
-
-    while(nn){
-        if(nn%2 == 1){
-            ans *= x;
-            nn -= 1;
-        }else{
-            x *= x;
-            nn /= 2;
+        long long ans = 1;
+        long long nn = n;
+        if(nn < 0){
+            nn = -nn;
         }
-    }
 
-    if(n < 0){
-        ans = 1.0/ans;
+        while(nn){
+            if(nn%2 == 1){
+                ans  = (ans * x)%M;
+                nn -= 1;
+            }else{
+                x  = (x*x)%M;
+                nn /= 2;
+            }
+        }
+        if(n < 0) {
+            ans = 1.0/ ans;
+            return ans;
+        }
         return ans;
+
     }
-    return ans;
-    
-}
-long long count_good_numbers(int n, int even_digits, int prime_digits){
-    // calculate the number of even indexes
-    
-    int even_idx = (n+1)/2;
-    int odd_idx = n/2;
+    int countGoodNumbers(long long n) {
+        // Your code goes here
+        int ans = (long long)(binEx(5,(n+1)/2)*binEx(4,n/2))%M;
+        return ans;
 
-    // now using binary exponeentiation find the count
-    long long count = binEx(even_digits, even_idx) * binEx(prime_digits, odd_idx);
-
-    return count;
-}
-int main(){
-
-    int even_digits = 5;
-    int prime_digits = 4;
-    long long ans = count_good_numbers(5, even_digits, prime_digits);
-
-    cout<<ans<<endl;
-}
+    }
