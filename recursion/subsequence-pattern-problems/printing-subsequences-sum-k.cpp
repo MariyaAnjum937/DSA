@@ -6,10 +6,10 @@
     if(index == n )
     {
         if(sum == k){
-            for(auto it: store){
-                cout<<it<<" ";
-            }
-            cout<<endl;
+        for(auto it: store){
+            cout<<it<<" ";
+        }
+        cout<<endl;
         }
         return;
     }
