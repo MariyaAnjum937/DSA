@@ -21,7 +21,7 @@ int main(){
     vector<string> ans;
     generate_parenthesis(n, 0,0,"",ans);
     for(string s : ans){
-        cout<<s<<" ";
+        cout<<s<<"  ";
         
     }
     
