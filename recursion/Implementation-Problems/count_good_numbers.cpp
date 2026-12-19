@@ -32,7 +32,7 @@ long long count_good_numbers(int n, int even_digits, int prime_digits){
     int odd_idx = n/2;
 
     // now using binary exponeentiation find the count
-    long long count = binEx(even_idx, even_digits) * binEx(even_idx, prime_digits);
+    long long count = binEx(even_digits, even_idx) * binEx(prime_digits, odd_idx);
 
     return count;
 }
