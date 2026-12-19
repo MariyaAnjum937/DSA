@@ -28,6 +28,9 @@ TreeNode* insertNode(TreeNode* root, int val){
     return root;
 
 }
+TreeNode* deleteNode(TreeNode* root, int val){
+    
+}
 void inorder(TreeNode* root){
     if(root==nullptr) return;
 
